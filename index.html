@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blunch Cafe And Patisserie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #964B00;
+            --secondary-color: #F7F7F7;
+            --accent-color: #FFC499;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: var(--font-body);
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--secondary-color);
+        }
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+        }
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        .nav-bar a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 2rem;
+        }
+        .hero {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://source.unsplash.com/1600x900/?cafe');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .rating {
+            color: #FFD700;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .cta-btn {
+            background-color: var(--accent-color);
+            color: #fff;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 0.5rem;
+        }
+        .about, .services, .booking, .contact {
+            padding: 5rem 2rem;
+        }
+        .services ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .services li {
+            margin-bottom: 1rem;
+        }
+        .services li::before {
+            content: "\2022";
+            color: var(--primary-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+        .booking form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .booking label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .booking input, .booking select {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+        }
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: #25D366;
+            color: #fff;
+            border: none;
+            padding: 1rem;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1000;
+        }
+        .footer {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 1rem;
+            text-align: center;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (max-width: 768px) {
+            .nav-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-bar a {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <span>Blunch Cafe And Patisserie</span>
+        <div>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#booking">Booking</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+    <section class="hero">
+        <div>
+            <h1>Blunch Cafe And Patisserie</h1>
+            <p>Indulge in our exquisite pastries and coffee</p>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9734; 4.6/5</div>
+            <button class="cta-btn">Book a Table</button>
+            <button class="cta-btn">View Menu</button>
+        </div>
+    </section>
+    <section id="about" class="about fade-in">
+        <h2>About Us</h2>
+        <p>Blunch Cafe And Patisserie is a haven for foodies and coffee lovers. Our expert patissiers craft exquisite pastries, cakes, and desserts that are almost too beautiful to eat. Our coffee is sourced from the finest beans, roasted to perfection to bring out the unique flavors.</p>
+    </section>
+    <section id="services" class="services fade-in">
+        <h2>Our Menu</h2>
+        <ul>
+            <li>Croissants and Danish Pastries</li>
+            <li>Cakes and Tortes</li>
+            <li>Tarts and Quiches</li>
+            <li>Coffee and Tea</li>
+            <li>Fresh Juices and Smoothies</li>
+        </ul>
+    </section>
+    <section id="booking" class="booking fade-in">
+        <h2>Book a Table</h2>
+        <form action="https://formspree.io/f/REPLACE_FORM_ID" method="POST">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone" name="phone" required>
+            <label for="date">Date:</label>
+            <input type="date" id="date" name="date" required>
+            <label for="time">Time:</label>
+            <input type="time" id="time" name="time" required>
+            <label for="guests">Guests:</label>
+            <select id="guests" name="guests">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5+</option>
+            </select>
+            <button type="submit" class="cta-btn">Book Now</button>
+        </form>
+    </section>
+    <section id="contact" class="contact fade-in">
+        <h2>Get in Touch</h2>
+        <p>Phone: +91 99102 47477</p>
+        <p>Address: First Floor, Plot-SH 1, opposite PATHWAYS SCHOOL, above ICICI Bank, Hazipur, Sector 104, Noida, Uttar Pradesh 201304, India</p>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3503.058111374316!2d77.36893309999999!3d28.540993099999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCjDMyJDMxLjUiTiA3N7DAnzA2JDE5LjciRQ==!5e0!3m2!1sen!2sin!4v1623423423423!5m2!1sen!2sin" width="100%" height="300" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+    </section>
+    <button class="whatsapp-btn" onclick="window.open('https://wa.me/919910247477', '_blank')">&#128222;</button>
+    <footer class="footer">
+        &copy; 2023 Blunch Cafe And Patisserie. All Rights Reserved.
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const fadeInElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            }, { threshold: 0.5 });
+            fadeInElements.forEach((element) => {
+                observer.observe(element);
+            });
+        });
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
